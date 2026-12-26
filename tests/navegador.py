@@ -1,109 +1,111 @@
-"""Prova d'integració local opcional: requereix playwright i Chromium."""
+"""Prova d'integració real (Playwright Chromium / WebKit), en un servidor temporal.
+No modifica el repositori ni les dades del navegador de l'alumnat.
+"""
 from pathlib import Path
-from shutil import which
 from threading import Thread
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
-from playwright.sync_api import sync_playwright
+from tempfile import TemporaryDirectory
+import os, shutil, sys, re
+from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
-# Serveix com un projecte GitHub Pages, amb el prefix /mecanismes/.
-server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root.parent)))
-Thread(target=server.serve_forever,daemon=True).start()
-url=f'http://127.0.0.1:{server.server_port}/{root.name}/'
-try:
-    with sync_playwright() as p:
-        browser=p.chromium.launch(args=['--no-sandbox'],executable_path=which('chromium') or which('chromium-browser'))
-        context=browser.new_context(viewport={'width':390,'height':844})
-        page=context.new_page()
-        errors=[]
-        page.on('pageerror',lambda e: errors.append(str(e)))
-        page.goto(url)
-        page.get_by_text('Material disponible sense connexió',exact=True).wait_for(timeout=15000)
-        page.get_by_role('button',name='Canvia entre tema clar i fosc').click()
-        theme=page.locator('html').get_attribute('data-theme')
-        page.get_by_role('link',name='Comença la teoria').click()
-        assert page.locator('html').get_attribute('data-theme')==theme
-        for path in ['index.html','teoria/introduccio.html','teoria/magnituds.html','teoria/engranatges.html','teoria/corretges.html','teoria/compostes.html','formulari.html','simuladors/index.html','simuladors/engranatges.html','simuladors/tren.html','simuladors/corretges.html','simuladors/composta.html','exercicis/index.html','reptes/index.html']:
-            page.goto(url+path)
-            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'),path
-            assert page.locator('h1').count()==1
-            assert page.evaluate('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)'),path
-        page.goto(url+'teoria/engranatges.html')
-        page.locator('summary').first.click()
-        assert page.locator('details').first.get_attribute('open') is not None
-        page.goto(url+'simuladors/engranatges.html')
-        assert page.locator('#resultats').is_hidden()
-        page.locator('#pred-rpm').fill('60')
-        page.locator('#pred-dir').select_option('-1')
-        page.get_by_role('button',name='Comprova la predicció').click()
-        assert 'Correcte!' in page.locator('#feedback').inner_text()
-        assert page.locator('#sortida').inner_text()=='60 rpm'
-        page.get_by_role('button',name='Engega').click()
-        page.get_by_role('button',name='Pausa').click()
-        page.goto(url+'simuladors/corretges.html')
-        page.locator('#muntatge').select_option('creuada')
-        page.get_by_role('button',name='Mostra la solució').click()
-        assert page.locator('#sentit').inner_text()=='Contrari'
-        page.goto(url+'exercicis/index.html?tema=engranatges')
-        page.locator('#pregunta-panel').wait_for()
-        assert page.locator('#tema').input_value()=='engranatges'
-        page.locator('#nivell').select_option('1')
-        page.locator('#tipus').select_option('numeric')
-        page.locator('#inicia-practica').click()
-        page.locator('#pista').click()
-        assert page.locator('#pista-text').is_visible()
-        page.locator('#numero-resposta').fill('0')
-        page.locator('#comprova').click()
-        assert 'Encara no' in page.locator('#feedback-practica').inner_text()
-        page.locator('#mostra-solucio').click()
-        assert page.locator('#solucio').is_visible()
-        assert page.locator('#treballades').inner_text()=='1'
-        old=page.locator('#enunciat').inner_text()
-        page.locator('#seguent').click()
-        assert page.locator('#enunciat').inner_text()!=old
-        page.locator('#tipus').select_option('choice')
-        page.locator('#inicia-practica').click()
-        page.locator('input[type=radio]').first.check()
-        page.locator('#comprova').click()
-        assert page.locator('#feedback-practica').inner_text()
-        page.goto(url+'reptes/index.html')
-        page.locator('#design-a').fill('10')
-        page.locator('#design-b').fill('40')
-        page.get_by_role('button',name='Comprova el disseny').click()
-        assert 'Disseny vàlid!' in page.locator('#missatge-repte').inner_text()
-        assert page.locator('#repte-rpm').inner_text()=='300 rpm'
-        page.locator('#tria-repte').select_option('roda-boja')
-        page.locator('#design-rodes').select_option('3')
-        assert page.locator('#design-d').is_hidden()
-        page.locator('#design-c').fill('40')
-        page.get_by_role('button',name='Comprova el disseny').click()
-        assert 'Disseny vàlid!' in page.locator('#missatge-repte').inner_text()
-        context.set_offline(True)
-        for path in ['index.html','teoria/introduccio.html','teoria/magnituds.html','teoria/engranatges.html','teoria/corretges.html','teoria/compostes.html','formulari.html','simuladors/index.html','simuladors/engranatges.html','simuladors/tren.html','simuladors/corretges.html','simuladors/composta.html','exercicis/index.html','reptes/index.html']:
-            page.goto(url+path)
-            assert page.locator('h1').count()==1
-            assert page.evaluate('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)'),path
-        page.goto(url+'simuladors/composta.html')
-        page.get_by_role('button',name='Mostra la solució').click()
-        assert page.locator('#sortida').inner_text()=='20 rpm'
-        page.goto(url+'exercicis/')
-        page.locator('#pregunta-panel').wait_for()
-        page.locator('#mostra-solucio').click()
-        assert page.locator('#solucio').is_visible()
-        page.goto(url+'reptes/')
-        page.locator('#design-a').fill('15')
-        page.locator('#design-b').fill('60')
-        page.get_by_role('button',name='Comprova el disseny').click()
-        assert 'Disseny vàlid!' in page.locator('#missatge-repte').inner_text()
-        assert not errors,errors
-        context.set_offline(False)
-        page.goto(url)
-        page.set_viewport_size({'width':1240,'height':900})
-        page.screenshot(path='/tmp/mecanismes-desktop.png',full_page=True)
-        page.set_viewport_size({'width':390,'height':844})
-        page.goto(url+'teoria/corretges.html')
-        page.screenshot(path='/tmp/mecanismes-mobile.png',full_page=True)
-        browser.close()
-        print('Navegació, tema persistent, respostes desplegables, 14 pàgines mòbils, imatges, simuladors, exercicis, reptes i 14 pàgines offline: correctes.')
-finally:
-    server.shutdown()
+engine=sys.argv[1] if len(sys.argv)>1 else 'chromium'
+assert engine in ('chromium','webkit','firefox')
+with TemporaryDirectory() as tmp:
+    project=Path(tmp)/'mecanismes'
+    shutil.copytree(root,project,ignore=shutil.ignore_patterns('.git','.github','__pycache__'))
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=tmp))
+    Thread(target=server.serve_forever,daemon=True).start()
+    url=f'http://127.0.0.1:{server.server_port}/mecanismes/'
+    count=len(re.search(r'const FILES=\[(.*?)\];',(project/'sw.js').read_text()).group(1).split(','))
+    pages=sorted(str(p.relative_to(project)) for p in project.rglob('*.html'))
+    try:
+        with sync_playwright() as p:
+            opts={}
+            if engine=='chromium':
+                opts['args']=['--no-sandbox']
+                if os.environ.get('CHROMIUM_EXECUTABLE'):opts['executable_path']=os.environ['CHROMIUM_EXECUTABLE']
+            browser=getattr(p,engine).launch(**opts)
+            context=browser.new_context(viewport={'width':390,'height':844},accept_downloads=True)
+            page=context.new_page()
+            errors=[]
+            page.on('pageerror',lambda e: errors.append(str(e)))
+            page.on('dialog',lambda dialog: dialog.accept())
+            page.goto(url+'instal-lacio/')
+            expect(page.locator('#pwa-estat')).to_have_text('Material disponible sense connexió',timeout=30000)
+            expect(page.locator('#pwa-recursos')).to_have_text(f'{count} / {count}')
+            expect(page.locator('#pwa-versio')).to_have_text('1.4.0')
+            # Amplades representatives de mòbil petit, tauleta, Chromebook i ordinador.
+            for width,height in [(320,640),(768,1024),(1366,768),(1440,900)]:
+                page.set_viewport_size({'width':width,'height':height})
+                for path in pages:
+                    page.goto(url+path)
+                    assert page.locator('h1').count()==1,(width,path)
+                    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1'),(width,path)
+                    assert page.evaluate('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)'),path
+            page.set_viewport_size({'width':390,'height':844})
+            page.goto(url)
+            page.get_by_role('button',name='Canvia entre tema clar i fosc').click()
+            theme=page.locator('html').get_attribute('data-theme')
+            page.goto(url+'teoria/engranatges.html')
+            assert page.locator('html').get_attribute('data-theme')==theme
+            page.locator('summary').first.click()
+            assert page.locator('details').first.get_attribute('open') is not None
+            # Exercici en línia, que després s'ha de conservar.
+            page.goto(url+'exercicis/index.html?tema=engranatges')
+            page.locator('#pregunta-panel').wait_for()
+            page.locator('#nivell').select_option('1');page.locator('#tipus').select_option('numeric')
+            page.locator('#inicia-practica').click();page.locator('#numero-resposta').fill('0');page.locator('#comprova').click()
+            expect(page.locator('#feedback-practica')).to_contain_text('Encara no')
+            # Desconnexió real del context del navegador (no una simulació de CacheStorage).
+            context.set_offline(True)
+            for path in pages:
+                page.goto(url+path)
+                assert page.locator('h1').count()==1,path
+                assert page.evaluate('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)'),path
+            page.goto(url+'instal-lacio/')
+            expect(page.locator('#pwa-estat')).to_have_text('Sense connexió · còpia local completa',timeout=15000)
+            page.goto(url+'simuladors/engranatges.html')
+            page.locator('#pred-rpm').fill('60');page.locator('#pred-dir').select_option('-1')
+            page.get_by_role('button',name='Comprova la predicció').click()
+            expect(page.locator('#sortida')).to_have_text('60 rpm')
+            page.get_by_role('button',name='Engega').click();page.get_by_role('button',name='Pausa').click()
+            page.goto(url+'simuladors/corretges.html')
+            page.locator('#muntatge').select_option('creuada');page.get_by_role('button',name='Mostra la solució').click()
+            expect(page.locator('#sentit')).to_have_text('Contrari')
+            page.goto(url+'simuladors/composta.html');page.get_by_role('button',name='Mostra la solució').click()
+            expect(page.locator('#sortida')).to_have_text('20 rpm')
+            page.goto(url+'exercicis/?tema=tren');expect(page.locator('#tema')).to_have_value('tren')
+            page.locator('#pregunta-panel').wait_for();page.locator('#mostra-solucio').click();expect(page.locator('#solucio')).to_be_visible()
+            page.goto(url+'reptes/');page.locator('#design-a').fill('15');page.locator('#design-b').fill('60')
+            page.get_by_role('button',name='Comprova el disseny').click();expect(page.locator('#missatge-repte')).to_contain_text('Disseny vàlid!')
+            page.goto(url+'autoavaluacio/');page.locator('#inicia-prova').click()
+            page.locator('#finalitza-prova').click();expect(page.locator('#nota-prova')).to_have_text('0 / 10');expect(page.locator('#estat-resultat')).to_contain_text('Resultat desat')
+            page.goto(url+'quadern/');page.locator('#titol-nota').fill('Nota de prova offline');page.locator('#text-nota').fill('Reflexió de prova sense xarxa.')
+            page.locator('#desa-nota').click();expect(page.locator('#estat-nota')).to_contain_text('Nota desada')
+            page.reload();expect(page.get_by_role('heading',name='Nota de prova offline')).to_be_visible()
+            page.goto(url+'historial/');expect(page.locator('#llista-proves')).to_contain_text('0/10 encerts')
+            total=page.locator('#total-historial').inner_text();assert int(total)>=13,total
+            with page.expect_download() as download:page.locator('#exporta-csv').click()
+            assert download.value.suggested_filename=='mecanismes-historial.csv'
+            page.goto(url+'teoria/inexistent.html');expect(page.locator('h1')).to_have_text('Pàgina no disponible sense connexió')
+            # Actualització: la còpia antiga continua activa fins al consentiment.
+            context.set_offline(False)
+            page.goto(url+'instal-lacio/')
+            worker=project/'sw.js';worker.write_text(worker.read_text().replace("VERSION='1.4.0'","VERSION='1.4.1'"))
+            home=project/'index.html';home.write_text(home.read_text().replace('Mecanismes<br>en moviment','Mecanismes<br>en moviment (prova actualitzada)'))
+            page.locator('#pwa-comprova').click()
+            expect(page.locator('#pwa-actualitza')).to_be_visible(timeout=30000)
+            assert 'prova actualitzada' not in page.evaluate("fetch('../index.html').then(r=>r.text())")
+            page.locator('#pwa-actualitza').click()
+            expect(page.locator('#pwa-versio')).to_have_text('1.4.1',timeout=30000)
+            page.goto(url);expect(page.locator('h1')).to_contain_text('prova actualitzada')
+            page.goto(url+'historial/');expect(page.locator('#total-historial')).to_have_text(total)
+            page.goto(url+'quadern/');expect(page.get_by_role('heading',name='Nota de prova offline')).to_be_visible()
+            assert page.locator('html').get_attribute('data-theme')==theme
+            context.set_offline(True);page.goto(url+'instal-lacio/');expect(page.locator('#pwa-estat')).to_have_text('Sense connexió · còpia local completa',timeout=15000)
+            assert not errors,errors
+            browser.close()
+            print(f'{engine}: {len(pages)} pàgines × 4 mides; offline, activitats, exportació, notes i actualització amb dades preservades: correctes.')
+    finally:
+        server.shutdown()

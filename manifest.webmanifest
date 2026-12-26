@@ -1,1 +1,62 @@
-{"id":"./","name":"Mecanismes en moviment · 3r ESO","short_name":"Mecanismes","lang":"ca","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#f5f4f0","theme_color":"#23408f","icons":[{"src":"assets/img/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"assets/img/icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "id": "./",
+  "name": "Mecanismes en moviment · 3r ESO",
+  "short_name": "Mecanismes",
+  "lang": "ca",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4f0",
+  "theme_color": "#23408f",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "description": "Recurs de Tecnologia i Digitalització de 3r d'ESO: teoria, simuladors, exercicis, reptes i aprenentatge autònom.",
+  "categories": [
+    "education"
+  ],
+  "shortcuts": [
+    {
+      "name": "Exercicis",
+      "url": "./exercicis/index.html",
+      "icons": [
+        {
+          "src": "assets/img/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Simuladors",
+      "url": "./simuladors/index.html",
+      "icons": [
+        {
+          "src": "assets/img/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Quadern",
+      "url": "./quadern/index.html",
+      "icons": [
+        {
+          "src": "assets/img/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

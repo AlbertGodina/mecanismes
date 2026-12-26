@@ -2,7 +2,7 @@
 
 Recurs web per a Tecnologia i Digitalització de 3r d'ESO. Complementa el projecte [Màquines simples, física en acció](https://github.com/AlbertGodina/ms) amb la transmissió del moviment de rotació.
 
-## Versió 1.3 — fases 1, 2, 3, 4 i 5
+## Versió 1.4 — fases 1–6
 
 - Cinc lliçons navegables: introducció, magnituds, engranatges, politges i corretges, transmissions compostes.
 - Formulari de consulta, esquemes vectorials propis, exemples resolts i petites preguntes amb resposta desplegable.
@@ -16,7 +16,8 @@ Recurs web per a Tecnologia i Digitalització de 3r d'ESO. Complementa el projec
 - Autoavaluació de 10 preguntes equilibrades, amb correcció al final, resultat per tema i revisió guiada.
 - Historial local d’intents de pràctica, reptes, prediccions i autoavaluacions, amb filtres i exportació CSV/JSON.
 - Quadern digital amb notes per tema, edició, eliminació i exportació CSV.
-- Base de càlcul i contracte de persistència local per a les fases posteriors.
+- Panell d’instal·lació, comprovació detallada de la còpia local, actualitzacions explícites i reparació de la memòria cau.
+- Navegació coherent per versió, pàgina de recuperació offline, dreceres PWA i controls tàctils.
 
 **Convenció didàctica:** i = n₂/n₁, sense unitats, amb velocitats en valor absolut. És reductor si i < 1, multiplicador si i > 1 i directe si i = 1. El sentit es calcula per separat. Els càlculs són ideals, sense lliscament ni pèrdues.
 
@@ -44,10 +45,13 @@ reptes/                Cinc reptes de disseny
 autoavaluacio/         Prova de 10 preguntes
 historial/             Registre i estadístiques locals
 quadern/               Notes i reflexions
+instal-lacio/          Estat, instal·lació i actualitzacions
+offline.html           Alternativa per a rutes no desades
 assets/css/styles.css  Estil comú
 assets/css/laboratori.css  Estil dels simuladors
 assets/css/activitats.css  Estil dels exercicis i reptes
-assets/js/app.js       Tema i registre del service worker
+assets/js/pwa.js       Tema, registre, instal·lació i diagnòstic PWA
+assets/js/app.js       Compatibilitat amb versions anteriors
 assets/js/transmissio.mjs  Càlculs purs reutilitzables
 assets/js/geometria.mjs    Geometria de dents i corretges
 assets/js/simulador.mjs    Controls, prediccions i animació
@@ -76,9 +80,9 @@ python3 tests/estructura.py
 
 ## Manteniment
 
-Per regenerar les figures: `node scripts/genera-esquemes.mjs`. En modificar el contingut o recursos, actualitza la llista FILES i la versió CACHE de sw.js. La memòria cau és específica de Mecanismes. El repositori ms no és una dependència del projecte i no s'ha de modificar per actualitzar-lo.
+Per regenerar les figures: `node scripts/genera-esquemes.mjs`. En modificar el contingut o recursos, actualitza la llista FILES i VERSION de sw.js. Cada versió nova ha de tenir un identificador diferent; cal publicar tots els recursos en el mateix desplegament. La memòria cau és específica de Mecanismes. El repositori ms no és una dependència del projecte i no s'ha de modificar per actualitzar-lo.
 
-Prova d'integració opcional en navegador (requereix Playwright i el seu Chromium instal·lats): `python3 tests/navegador.py`. Admet Chromium instal·lat al sistema o el binari de Playwright.
+Prova d’integració amb Chromium i WebKit: `python3 -m pip install playwright`, `python3 -m playwright install chromium webkit`, `python3 tests/navegador.py chromium` i `python3 tests/navegador.py webkit`. Es pot assignar CHROMIUM_EXECUTABLE si es disposa d’una instal·lació local compatible. Consulteu VALIDACIO_PWA.md per als casos i limitacions.
 
 ## Privadesa i seguiment
 
