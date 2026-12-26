@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {engranatges,corretges,trenSimple,composta} from '../assets/js/transmissio.mjs';
+import {nouProgres,llegirProgres,desarProgres} from '../assets/js/progres.mjs';
+test('Exemple reductor engranatges',()=>assert.deepEqual(engranatges(800,15,60),{i:.25,nOut:200,sentit:-1,tipus:'reductor'}));
+test('Multiplicador engranatges',()=>assert.deepEqual(engranatges(90,48,16),{i:3,nOut:270,sentit:-1,tipus:'multiplicador'}));
+test('Relació directa',()=>assert.deepEqual(engranatges(100,20,20),{i:1,nOut:100,sentit:-1,tipus:'directe'}));
+test('Corretja oberta',()=>assert.deepEqual(corretges(900,60,180),{i:1/3,nOut:300,sentit:1,tipus:'reductor'}));
+test('Corretja creuada',()=>assert.deepEqual(corretges(200,120,40,true),{i:3,nOut:600,sentit:-1,tipus:'multiplicador'}));
+test('Roda boja',()=>assert.deepEqual(trenSimple(240,[20,30,40]),{i:.5,nOut:120,sentit:1,tipus:'reductor'}));
+test('Quatre rodes',()=>assert.equal(trenSimple(240,[20,30,40,60]).sentit,-1));
+test('Composta',()=>assert.deepEqual(composta(1200,[{tipus:'engranatges',motriu:12,conduit:24},{tipus:'engranatges',motriu:10,conduit:30}]),{i:1/6,nOut:200,sentit:1,tipus:'reductor'}));
+test('Composta mixta',()=>assert.deepEqual(composta(480,[{tipus:'engranatges',motriu:20,conduit:40},{tipus:'corretges',motriu:80,conduit:40}]),{i:1,nOut:480,sentit:-1,tipus:'directe'}));
+test('Rebuig de dades no vàlides',()=>{for(const run of [()=>engranatges(100,0,20),()=>engranatges(100,2.5,20),()=>corretges(-1,20,30),()=>trenSimple(100,[10]),()=>composta(100,[]),()=>composta(100,[{tipus:'altres'}])])assert.throws(run);});
+test('Persistència local i dades corruptes',()=>{const store=new Map();const s={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};const p=nouProgres();p.temes.push('engranatges');desarProgres(s,p);assert.deepEqual(llegirProgres(s),p);store.set('mecanismes:progres:v1','{');assert.deepEqual(llegirProgres(s),nouProgres());});

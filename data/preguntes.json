@@ -1,0 +1,5 @@
+[
+  {"id":"eng-01","tema":"engranatges","nivell":1,"question":"Un engranatge de 20 dents mou un de 40. Si l'entrada és de 120 rpm, quina és la velocitat de sortida?","options":["60 rpm","120 rpm","240 rpm","40 rpm"],"correct":0,"tags":["rpm","reductor"],"explanation":"i = 20/40 = 0,5; n₂ = 120 · 0,5 = 60 rpm."},
+  {"id":"cor-01","tema":"corretges","nivell":1,"question":"Quin sentit de gir tenen dues politges unides per una corretja oberta?","options":["Contrari","Igual","Depèn del diàmetre","No hi ha gir"],"correct":1,"tags":["sentit"],"explanation":"La corretja oberta fa girar les dues politges en el mateix sentit."},
+  {"id":"tren-01","tema":"compostes","nivell":2,"question":"Quin efecte té una roda boja en un tren simple de tres engranatges?","options":["Canvia la relació entre entrada i sortida","Atura la sortida","Fa que entrada i sortida girin en el mateix sentit","Sempre triplica la velocitat"],"correct":2,"tags":["roda-boja","sentit"],"explanation":"Dues engranades inverteixen el sentit dues vegades; les dents intermèdies es cancel·len en la relació total."}
+]

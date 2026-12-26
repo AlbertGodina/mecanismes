@@ -1,0 +1,14 @@
+'use strict';
+const CACHE='mecanismes-v1.0.0';
+const FILES=['./','./index.html','./teoria/introduccio.html','./teoria/magnituds.html','./teoria/engranatges.html','./teoria/corretges.html','./teoria/compostes.html','./formulari.html','./assets/css/styles.css','./assets/js/app.js','./assets/js/transmissio.mjs','./assets/js/progres.mjs','./data/preguntes.json','./assets/img/engranatges.svg','./assets/img/corretges.svg','./assets/img/tren.svg','./assets/img/composta.svg','./assets/img/icon-192.png','./assets/img/icon-512.png','./manifest.webmanifest'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mecanismes-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET'||!request.url.startsWith(self.registration.scope)) return;
+  event.respondWith(caches.open(CACHE).then(async cache=>{
+    const hit=await cache.match(request,{ignoreSearch:true});
+    if(hit) return hit;
+    try{return await fetch(request)}catch{if(request.mode==='navigate') return await cache.match('./index.html');return Response.error()}
+  }));
+});
