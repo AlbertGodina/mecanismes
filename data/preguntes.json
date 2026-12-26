@@ -1,5 +1,572 @@
 [
-  {"id":"eng-01","tema":"engranatges","nivell":1,"question":"Un engranatge de 20 dents mou un de 40. Si l'entrada és de 120 rpm, quina és la velocitat de sortida?","options":["60 rpm","120 rpm","240 rpm","40 rpm"],"correct":0,"tags":["rpm","reductor"],"explanation":"i = 20/40 = 0,5; n₂ = 120 · 0,5 = 60 rpm."},
-  {"id":"cor-01","tema":"corretges","nivell":1,"question":"Quin sentit de gir tenen dues politges unides per una corretja oberta?","options":["Contrari","Igual","Depèn del diàmetre","No hi ha gir"],"correct":1,"tags":["sentit"],"explanation":"La corretja oberta fa girar les dues politges en el mateix sentit."},
-  {"id":"tren-01","tema":"compostes","nivell":2,"question":"Quin efecte té una roda boja en un tren simple de tres engranatges?","options":["Canvia la relació entre entrada i sortida","Atura la sortida","Fa que entrada i sortida girin en el mateix sentit","Sempre triplica la velocitat"],"correct":2,"tags":["roda-boja","sentit"],"explanation":"Dues engranades inverteixen el sentit dues vegades; les dents intermèdies es cancel·len en la relació total."}
+  {
+    "id": "mag-01",
+    "tema": "magnituds",
+    "nivell": 1,
+    "question": "Què indica la unitat rpm?",
+    "options": [
+      "Revolucions per minut",
+      "Revolucions per metre",
+      "Rendiment per minut",
+      "Radi per mecanisme"
+    ],
+    "correct": 0,
+    "tags": [
+      "conceptes",
+      "relacio"
+    ],
+    "hint": "Pensa en les voltes de l’eix durant un minut.",
+    "explanation": "rpm significa revolucions per minut: mesura la velocitat de gir d’un eix."
+  },
+  {
+    "id": "mag-02",
+    "tema": "magnituds",
+    "nivell": 1,
+    "question": "En una transmissió, quin element és el motriu?",
+    "options": [
+      "El que rep el moviment d’entrada i el transmet",
+      "El que sempre té més dents",
+      "El que sempre gira més lent",
+      "El que rep el moviment de sortida"
+    ],
+    "correct": 0,
+    "tags": [
+      "conceptes",
+      "relacio"
+    ],
+    "hint": "Identifica on comença el moviment.",
+    "explanation": "El motriu és l’element d’entrada; el conduït rep el moviment. La mida no determina quin és motriu."
+  },
+  {
+    "id": "mag-03",
+    "tema": "magnituds",
+    "nivell": 2,
+    "question": "Si i = 0,25 segons la convenció d’aquest web, què passa?",
+    "options": [
+      "La sortida gira quatre vegades més lentament",
+      "La sortida gira quatre vegades més de pressa",
+      "El rendiment és necessàriament del 25 %",
+      "Les dues rodes giren sempre igual"
+    ],
+    "correct": 0,
+    "tags": [
+      "conceptes",
+      "relacio"
+    ],
+    "hint": "i = n₂ / n₁. Quina fracció de l’entrada és 0,25?",
+    "explanation": "n₂ = 0,25 · n₁: una volta de sortida per cada quatre d’entrada. La relació de transmissió no és el rendiment."
+  },
+  {
+    "id": "mag-04",
+    "tema": "magnituds",
+    "nivell": 2,
+    "question": "Un mecanisme té relació i = 1. Què podem afirmar?",
+    "options": [
+      "La velocitat de sortida és igual a la d’entrada",
+      "El sentit de gir és necessàriament igual",
+      "El parell real és necessàriament igual",
+      "No hi pot haver pèrdues"
+    ],
+    "correct": 0,
+    "tags": [
+      "conceptes",
+      "relacio"
+    ],
+    "hint": "La relació només compara el valor de les velocitats.",
+    "explanation": "i = 1 vol dir velocitats angulars iguals en valor absolut. El sentit i les pèrdues s’estudien per separat."
+  },
+  {
+    "id": "mag-05",
+    "tema": "magnituds",
+    "nivell": 3,
+    "question": "En un reductor ideal sense pèrdues, si es redueix la velocitat a la meitat, què passa amb el parell?",
+    "options": [
+      "Es duplica",
+      "Es redueix a la meitat",
+      "No varia",
+      "Es quadruplica"
+    ],
+    "correct": 0,
+    "tags": [
+      "conceptes",
+      "relacio"
+    ],
+    "hint": "En el model ideal, la potència d’entrada és igual a la de sortida.",
+    "explanation": "P = M · ω. Si ω es redueix a la meitat, M es duplica per mantenir la potència. A la pràctica hi ha pèrdues."
+  },
+  {
+    "id": "mag-06",
+    "tema": "magnituds",
+    "nivell": 3,
+    "question": "Una transmissió real lliura menys parell que el previst pel model ideal. Quina explicació és raonable?",
+    "options": [
+      "Hi ha pèrdues de potència per fregament i altres efectes",
+      "La relació de transmissió sempre és igual al rendiment",
+      "El nombre de dents deixa de ser enter",
+      "La velocitat de gir ja no es pot mesurar"
+    ],
+    "correct": 0,
+    "tags": [
+      "conceptes",
+      "relacio"
+    ],
+    "hint": "Distingeix velocitat, parell i rendiment.",
+    "explanation": "El model ideal no té pèrdues. El fregament dissipa part de l’energia i redueix la potència útil disponible."
+  },
+  {
+    "id": "eng-01",
+    "tema": "engranatges",
+    "nivell": 1,
+    "question": "Dues rodes dentades externes estan en contacte. Quin és el sentit de gir de la conduïda?",
+    "options": [
+      "Contrari al de la motriu",
+      "Sempre horari",
+      "Sempre antihorari",
+      "Igual al de la motriu"
+    ],
+    "correct": 0,
+    "tags": [
+      "dents",
+      "sentit"
+    ],
+    "hint": "Imagina el moviment de les dents al punt de contacte.",
+    "explanation": "En un engranament extern, el contacte entre dents inverteix el gir."
+  },
+  {
+    "id": "eng-02",
+    "tema": "engranatges",
+    "nivell": 1,
+    "question": "Quin parell d’engranatges constitueix un reductor, si el primer és el motriu?",
+    "options": [
+      "20 dents → 40 dents",
+      "40 dents → 20 dents",
+      "20 dents → 20 dents",
+      "30 dents → 15 dents"
+    ],
+    "correct": 0,
+    "tags": [
+      "dents",
+      "sentit"
+    ],
+    "hint": "La roda de sortida ha de fer menys voltes.",
+    "explanation": "i = Z₁/Z₂. Només 20/40 = 0,5 és inferior a 1."
+  },
+  {
+    "id": "eng-03",
+    "tema": "engranatges",
+    "nivell": 2,
+    "question": "Quina expressió és correcta per a dues rodes dentades externes compatibles?",
+    "options": [
+      "n₁ · Z₁ = n₂ · Z₂",
+      "n₁ + Z₁ = n₂ + Z₂",
+      "n₁ / Z₁ = n₂ / Z₂",
+      "n₁ · Z₂ = n₂ · Z₁"
+    ],
+    "correct": 0,
+    "tags": [
+      "dents",
+      "sentit"
+    ],
+    "hint": "Cada dent del motriu correspon a una del conduït.",
+    "explanation": "El nombre de dents que passen pel contacte en un minut coincideix: n₁ · Z₁ = n₂ · Z₂."
+  },
+  {
+    "id": "eng-04",
+    "tema": "engranatges",
+    "nivell": 2,
+    "question": "Es dubta entre dues rodes de 40 i 60 dents per a la sortida. Amb la mateixa motriu, quina gira més lentament?",
+    "options": [
+      "La de 60 dents",
+      "La de 40 dents",
+      "Giren igual",
+      "No depèn del nombre de dents"
+    ],
+    "correct": 0,
+    "tags": [
+      "dents",
+      "sentit"
+    ],
+    "hint": "Compara els denominadors de Z₁/Z₂.",
+    "explanation": "Una Z₂ més gran redueix i i, per tant, la velocitat de sortida."
+  },
+  {
+    "id": "eng-05",
+    "tema": "engranatges",
+    "nivell": 3,
+    "question": "Per obtenir i = 1,5 amb una roda motriu de 30 dents, quina roda conduïda cal?",
+    "options": [
+      "20 dents",
+      "45 dents",
+      "60 dents",
+      "15 dents"
+    ],
+    "correct": 0,
+    "tags": [
+      "dents",
+      "sentit"
+    ],
+    "hint": "Aïlla Z₂ de i = Z₁/Z₂.",
+    "explanation": "Z₂ = Z₁/i = 30/1,5 = 20 dents. És un multiplicador."
+  },
+  {
+    "id": "eng-06",
+    "tema": "engranatges",
+    "nivell": 3,
+    "question": "Dues rodes tenen el mateix nombre de dents, però mòduls diferents. Podem donar per fet que engranen correctament?",
+    "options": [
+      "No, les dents han de ser compatibles",
+      "Sí, només importa el nombre de dents",
+      "Sí, si giren a les mateixes rpm",
+      "No, perquè forçosament girarien igual"
+    ],
+    "correct": 0,
+    "tags": [
+      "dents",
+      "sentit"
+    ],
+    "hint": "Pensa en la mida i separació de les dents.",
+    "explanation": "Cal que la geometria de les dents sigui compatible, en particular que el mòdul sigui el mateix."
+  },
+  {
+    "id": "tren-01",
+    "tema": "tren",
+    "nivell": 1,
+    "question": "Quin efecte té afegir una roda intermèdia a un parell d’engranatges externs?",
+    "options": [
+      "Canvia el sentit final sense alterar la relació entre entrada i sortida",
+      "Duplica sempre les rpm",
+      "Atura la roda final",
+      "Obliga a canviar el nombre de dents de sortida"
+    ],
+    "correct": 0,
+    "tags": [
+      "roda-boja",
+      "sentit"
+    ],
+    "hint": "Ara hi ha dos contactes en lloc d’un.",
+    "explanation": "Dues inversions produeixen un gir final igual a l’entrada; les dents de la roda intermèdia es cancel·len."
+  },
+  {
+    "id": "tren-02",
+    "tema": "tren",
+    "nivell": 1,
+    "question": "Un tren de quatre engranatges externs té quants engranaments?",
+    "options": [
+      "3 contactes",
+      "4 contactes",
+      "2 contactes",
+      "1 contacte"
+    ],
+    "correct": 0,
+    "tags": [
+      "roda-boja",
+      "sentit"
+    ],
+    "hint": "Compta els espais entre les rodes consecutives.",
+    "explanation": "A–B, B–C i C–D són tres contactes."
+  },
+  {
+    "id": "tren-03",
+    "tema": "tren",
+    "nivell": 2,
+    "question": "En un tren simple de tres rodes amb entrada de 20 dents i sortida de 40, què passa si la roda intermèdia passa de 24 a 36 dents?",
+    "options": [
+      "La relació total es manté",
+      "La sortida gira un 50 % més de pressa",
+      "La sortida canvia de sentit",
+      "La relació total esdevé 36/24"
+    ],
+    "correct": 0,
+    "tags": [
+      "roda-boja",
+      "sentit"
+    ],
+    "hint": "Les dents intermèdies apareixen al numerador i al denominador.",
+    "explanation": "i = (20/ZB) · (ZB/40) = 20/40 = 0,5. El sentit també es manté perquè hi ha dos contactes."
+  },
+  {
+    "id": "tren-04",
+    "tema": "tren",
+    "nivell": 2,
+    "question": "Quin tren permet mantenir el sentit inicial amb engranatges externs en fila?",
+    "options": [
+      "Un tren de tres rodes",
+      "Un tren de dues rodes",
+      "Un tren de quatre rodes",
+      "Qualsevol tren, independentment dels contactes"
+    ],
+    "correct": 0,
+    "tags": [
+      "roda-boja",
+      "sentit"
+    ],
+    "hint": "Cal un nombre parell d’inversions.",
+    "explanation": "Tres rodes tenen dos contactes; dues i quatre tenen un i tres contactes, respectivament."
+  },
+  {
+    "id": "tren-05",
+    "tema": "tren",
+    "nivell": 3,
+    "question": "En un tren simple, si la roda intermèdia és molt petita, què passa amb la seva velocitat respecte d’una roda gran en contacte?",
+    "options": [
+      "La roda petita gira més de pressa, però això no canvia la relació total",
+      "La petita gira més lentament i redueix la velocitat final",
+      "Totes les rodes tenen les mateixes rpm",
+      "La roda intermèdia no gira"
+    ],
+    "correct": 0,
+    "tags": [
+      "roda-boja",
+      "sentit"
+    ],
+    "hint": "Aplica la relació a cada parell, no només al tren complet.",
+    "explanation": "La velocitat és inversament proporcional a les dents dins del parell. La roda intermèdia té rpm pròpies, però la relació total només depèn dels extrems."
+  },
+  {
+    "id": "tren-06",
+    "tema": "tren",
+    "nivell": 3,
+    "question": "Un tren té cinc rodes externes en fila. Què podem afirmar sense conèixer les dents?",
+    "options": [
+      "La primera i l’última giren en el mateix sentit",
+      "La relació total és 5",
+      "La sortida gira cinc vegades més ràpid",
+      "És necessàriament reductor"
+    ],
+    "correct": 0,
+    "tags": [
+      "roda-boja",
+      "sentit"
+    ],
+    "hint": "Compta quatre contactes.",
+    "explanation": "Quatre contactes signifiquen quatre inversions, de manera que el sentit final és igual. Les rpm depenen de les dents dels extrems."
+  },
+  {
+    "id": "cor-01",
+    "tema": "corretges",
+    "nivell": 1,
+    "question": "Quin sentit de gir tenen dues politges unides per una corretja oberta?",
+    "options": [
+      "Igual",
+      "Contrari",
+      "Depèn del diàmetre",
+      "No hi ha gir"
+    ],
+    "correct": 0,
+    "tags": [
+      "diàmetres",
+      "sentit"
+    ],
+    "hint": "Segueix un punt de la corretja.",
+    "explanation": "Una corretja oberta fa girar les dues politges en el mateix sentit."
+  },
+  {
+    "id": "cor-02",
+    "tema": "corretges",
+    "nivell": 1,
+    "question": "Una corretja creuada es diferencia de l’oberta perquè…",
+    "options": [
+      "Inverteix el sentit de gir de sortida",
+      "Duplica sempre la velocitat",
+      "Elimina la fricció",
+      "Transforma el moviment en lineal"
+    ],
+    "correct": 0,
+    "tags": [
+      "diàmetres",
+      "sentit"
+    ],
+    "hint": "La corretja forma una X.",
+    "explanation": "El creuament inverteix el sentit, però no canvia la relació ideal de les mateixes politges."
+  },
+  {
+    "id": "cor-03",
+    "tema": "corretges",
+    "nivell": 2,
+    "question": "Com es relacionen idealment els diàmetres i les rpm de dues politges?",
+    "options": [
+      "n₁ · D₁ = n₂ · D₂",
+      "n₁ + D₁ = n₂ + D₂",
+      "n₁ / D₁ = n₂ / D₂",
+      "D₁ · D₂ = n₁ · n₂"
+    ],
+    "correct": 0,
+    "tags": [
+      "diàmetres",
+      "sentit"
+    ],
+    "hint": "Sense lliscament, la velocitat lineal de la corretja és la mateixa.",
+    "explanation": "n · D és proporcional a la velocitat lineal de la vora de la politja. Per això els productes són iguals."
+  },
+  {
+    "id": "cor-04",
+    "tema": "corretges",
+    "nivell": 2,
+    "question": "Si només dupliquem el diàmetre de la politja conduïda, què passa amb les seves rpm?",
+    "options": [
+      "Es redueixen a la meitat",
+      "Es dupliquen",
+      "No canvien",
+      "Canvia necessàriament el sentit"
+    ],
+    "correct": 0,
+    "tags": [
+      "diàmetres",
+      "sentit"
+    ],
+    "hint": "i = D₁/D₂.",
+    "explanation": "D₂ queda multiplicat per dos, per tant i i n₂ es divideixen per dos."
+  },
+  {
+    "id": "cor-05",
+    "tema": "corretges",
+    "nivell": 3,
+    "question": "En un càlcul s’utilitzen D₁ = 5 cm i D₂ = 50 mm. Quin valor té i?",
+    "options": [
+      "1",
+      "0,1",
+      "10",
+      "0,5"
+    ],
+    "correct": 0,
+    "tags": [
+      "diàmetres",
+      "sentit"
+    ],
+    "hint": "Converteix les dues dimensions a la mateixa unitat.",
+    "explanation": "5 cm = 50 mm; i = 50/50 = 1."
+  },
+  {
+    "id": "cor-06",
+    "tema": "corretges",
+    "nivell": 3,
+    "question": "Una corretja llisa patina sobre la politja. Què podem dir de la velocitat real?",
+    "options": [
+      "Pot diferir del valor calculat amb el model ideal",
+      "Sempre coincideix exactament amb n₁ · D₁/D₂",
+      "És necessàriament el doble de la ideal",
+      "El diàmetre de la politja augmenta automàticament"
+    ],
+    "correct": 0,
+    "tags": [
+      "diàmetres",
+      "sentit"
+    ],
+    "hint": "Quina hipòtesi utilitza la fórmula ideal?",
+    "explanation": "La fórmula suposa absència de lliscament. Quan la corretja patina, la relació real pot diferir de la ideal."
+  },
+  {
+    "id": "comp-01",
+    "tema": "compostes",
+    "nivell": 1,
+    "question": "Dues rodes de mides diferents estan fixades al mateix eix. Quina magnitud coincideix?",
+    "options": [
+      "La velocitat de gir i el sentit",
+      "El nombre de dents",
+      "El diàmetre",
+      "La velocitat lineal de les vores sempre"
+    ],
+    "correct": 0,
+    "tags": [
+      "etapes",
+      "relacio"
+    ],
+    "hint": "L’eix gira com una única peça.",
+    "explanation": "Les rodes solidàries tenen la mateixa velocitat angular i sentit, però poden tenir diàmetres i velocitats lineals diferents."
+  },
+  {
+    "id": "comp-02",
+    "tema": "compostes",
+    "nivell": 1,
+    "question": "Com es calcula la relació total de dues etapes en sèrie?",
+    "options": [
+      "Multiplicant les relacions de cada etapa",
+      "Sumant les relacions",
+      "Restant les relacions",
+      "Multiplicant les rpm dels dos eixos"
+    ],
+    "correct": 0,
+    "tags": [
+      "etapes",
+      "relacio"
+    ],
+    "hint": "La sortida de la primera etapa alimenta la segona.",
+    "explanation": "n_final = n_entrada · i₁ · i₂; per tant i_total = i₁ · i₂."
+  },
+  {
+    "id": "comp-03",
+    "tema": "compostes",
+    "nivell": 2,
+    "question": "Una primera etapa té i₁ = 0,5 i la segona i₂ = 2. Quin sistema total obtenim?",
+    "options": [
+      "Directe, i = 1",
+      "Reductor, i = 0,5",
+      "Multiplicador, i = 2,5",
+      "Reductor, i = 0,25"
+    ],
+    "correct": 0,
+    "tags": [
+      "etapes",
+      "relacio"
+    ],
+    "hint": "Multiplica, no sumis.",
+    "explanation": "i_total = 0,5 · 2 = 1; la sortida gira a les mateixes rpm que l’entrada, independentment del sentit."
+  },
+  {
+    "id": "comp-04",
+    "tema": "compostes",
+    "nivell": 2,
+    "question": "Dues etapes d’engranatges externs unides per un eix solidari. Quin sentit té l’eix final?",
+    "options": [
+      "Igual al de l’entrada",
+      "Contrari al de l’entrada",
+      "Depèn només de les dents",
+      "No hi ha moviment final"
+    ],
+    "correct": 0,
+    "tags": [
+      "etapes",
+      "relacio"
+    ],
+    "hint": "Cada etapa inverteix el sentit; un mateix eix no l’inverteix.",
+    "explanation": "Dos engranaments externs donen dues inversions. El sentit final és igual a l’inicial."
+  },
+  {
+    "id": "comp-05",
+    "tema": "compostes",
+    "nivell": 3,
+    "question": "Un engranament extern seguit d’una corretja creuada. Quin sentit té la sortida respecte a l’entrada?",
+    "options": [
+      "Igual",
+      "Contrari",
+      "Depèn del quocient dels diàmetres",
+      "No es pot saber sense les rpm"
+    ],
+    "correct": 0,
+    "tags": [
+      "etapes",
+      "relacio"
+    ],
+    "hint": "Multiplica els signes de les dues etapes.",
+    "explanation": "Engranament extern: −1; corretja creuada: −1. El producte és +1, mateix sentit."
+  },
+  {
+    "id": "comp-06",
+    "tema": "compostes",
+    "nivell": 3,
+    "question": "Per aconseguir una reducció total 8:1 amb una primera etapa i₁ = 1/2, quina i₂ necessitem?",
+    "options": [
+      "1/4",
+      "1/8",
+      "1/16",
+      "4"
+    ],
+    "correct": 0,
+    "tags": [
+      "etapes",
+      "relacio"
+    ],
+    "hint": "La reducció 8:1 significa i_total = 1/8.",
+    "explanation": "i₂ = i_total/i₁ = (1/8)/(1/2) = 1/4."
+  }
 ]

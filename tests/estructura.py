@@ -28,6 +28,9 @@ files=re.search(r'const FILES=\[(.*?)\];',sw,re.S).group(1)
 cached=[x.strip().strip("'") for x in files.split(',')]
 for f in cached:assert (root/f).exists(),f
 for p in pages:assert './'+str(p.relative_to(root)) in cached,p
+for folder in ['assets/js','assets/css','assets/img','data']:
+    for p in (root/folder).rglob('*'):
+        if p.is_file():assert './'+str(p.relative_to(root)) in cached,p
 for f in (root/'assets/img').glob('*.svg'):ET.parse(f)
 manifest=json.loads((root/'manifest.webmanifest').read_text())
 for icon in manifest['icons']:assert (root/icon['src']).exists()

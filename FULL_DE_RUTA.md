@@ -17,7 +17,7 @@ La branca main de AlbertGodina/ms, consultada el 26/12/2026, tenia el commit f5b
 | Fase | Arquitectura prevista | Estat |
 |---|---|---|
 | 3. Simuladors | simuladors/engranatges.html, corretges.html, tren.html, composta.html; importar assets/js/transmissio.mjs i geometria.mjs | Implementat: controls, animació, predicció, càlculs i precàrrega offline |
-| 4. Exercicis i reptes | exercicis/ i reptes/; data/preguntes.json amb id, tema, nivell, question, options, correct (índex 0), tags i explanation | Tres preguntes de mostra; generadors i interfícies pendents |
+| 4. Exercicis i reptes | exercicis/ i reptes/; data/preguntes.json amb id, tema, nivell, question, options, correct (índex 0), tags, hint i explanation; assets/js/exercicis.mjs i reptes.mjs | Implementat: 30 preguntes conceptuals, 24 generadors numèrics, 5 reptes, filtres, feedback, resolucions i precàrrega offline |
 | 5. Autoavaluació, historial i quadern | autoavaluacio/, historial/ i quadern/; assets/js/progres.mjs; intents amb id de pregunta, resposta, correcció i data; quadern amb text i data; exportació JSON/CSV i opció explícita d'esborrat | Contracte local de versió 1 preparat; sense recollida ni interfícies |
 | 6. Validació PWA | Ampliar precàrrega amb cada nova pàgina; provar actualització, recàrrega sense xarxa i dispositius | Base offline inclosa; validació de la instal·lació final en dispositius reals pendent |
 
