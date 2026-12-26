@@ -1,13 +1,14 @@
+import {registra,intentPregunta} from './seguiment.mjs';
 import {TEMES,NIVELLS,creaSessio,filtra,corregeix,resposta} from './exercicis.mjs';
 const $=s=>document.querySelector(s);
 const filters=$('#filtres'), form=$('#resposta-form'), panel=$('#pregunta-panel'), status=$('#estat-practica');
-let banc=[],sessio,q,attempts=0,done=false,worked=0,first=0;
+let banc=[],sessio,q,attempts=0,done=false,worked=0,first=0,pistaUsada=false;
 function node(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;}
 function filterValues(){return Object.fromEntries(new FormData(filters))}
 function stats(){$('#treballades').textContent=worked;$('#encerts').textContent=first;}
 function clearFeedback(){$('#feedback-practica').textContent='';$('#feedback-practica').className='activity-feedback';$('#pista-text').hidden=true;$('#solucio').hidden=true;}
 function render(){
- q=sessio.next();attempts=0;done=false;clearFeedback();
+ q=sessio.next();attempts=0;done=false;pistaUsada=false;clearFeedback();
  $('#tema-pregunta').textContent=TEMES[q.tema];
  $('#nivell-pregunta').textContent=NIVELLS[q.nivell];
  $('#tipus-pregunta').textContent=q.type==='numeric'?'Càlcul':'Conceptes';
@@ -48,12 +49,12 @@ form.addEventListener('submit',e=>{
  const raw=new FormData(form).get('resposta'),r=corregeix(q,raw);
  if(!r.valid){feedback(q.type==='numeric'?'Introdueix un valor numèric vàlid i no negatiu.':'Tria una opció.','review');return;}
  if(attempts===0){worked++;if(r.correct)first++;stats();}
- attempts++;
+ attempts++;registra(intentPregunta(q,raw,r.correct?'correcte':'incorrecte',{intent:attempts,pista:pistaUsada}));
  if(r.correct){feedback('Correcte! Ara comprova el procediment.','correct');showSolution();}
  else {feedback('Encara no. Revisa les dades i la fórmula, o consulta la pista. Pots tornar-ho a provar.','review');}
 });
-$('#pista').addEventListener('click',()=>{$('#pista-text').textContent=q.hint;$('#pista-text').hidden=false;});
-$('#mostra-solucio').addEventListener('click',()=>{if(done)return;if(!attempts){worked++;stats();}feedback('Resolució guiada. Prova de reproduir els passos al teu quadern.');showSolution();});
+$('#pista').addEventListener('click',()=>{pistaUsada=true;$('#pista-text').textContent=q.hint;$('#pista-text').hidden=false;});
+$('#mostra-solucio').addEventListener('click',()=>{if(done)return;if(!attempts){worked++;stats();}registra(intentPregunta(q,null,'resolucio',{intent:attempts+1,pista:pistaUsada}));feedback('Resolució guiada. Prova de reproduir els passos al teu quadern.');showSolution();});
 $('#seguent').addEventListener('click',()=>{render();$('#enunciat').focus({preventScroll:true});});
 filters.addEventListener('submit',e=>{e.preventDefault();start(filterValues());});
 filters.addEventListener('change',()=>{const n=filtra(banc,filterValues()).length;status.textContent=n+' tipus de pregunta amb els filtres triats. Prem "Comença una sèrie" per aplicar-los.';});

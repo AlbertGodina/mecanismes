@@ -1,3 +1,4 @@
+import {registra} from './seguiment.mjs';
 import {engranatges,corretges,trenSimple,composta} from './transmissio.mjs';
 import {camiDents,radiPrimitiu,fasesTren,centresTren,camiCorretja,faseVeina} from './geometria.mjs';
 
@@ -96,7 +97,9 @@ function tick(t){
 }
 function stop(){running=false;last=null;cancelAnimationFrame(raf);$('#play').textContent='Engega';$('#play').setAttribute('aria-pressed','false')}
 function start(){if(running)return;running=true;last=null;$('#play').textContent='Pausa';$('#play').setAttribute('aria-pressed','true');raf=requestAnimationFrame(tick)}
+let intentsPrediccio=0,solucioVista=false;
 function resetPrediction(){
+ intentsPrediccio=0;solucioVista=false;
  rec.hidden=true;feedback.textContent='';feedback.className='prediction-feedback';
  $('#pred-rpm').value='';$('#pred-dir').value='';
 }
@@ -128,8 +131,10 @@ $('#prediction').addEventListener('submit',e=>{
  e.preventDefault();const n=$('#pred-rpm').valueAsNumber,dir=$('#pred-dir').value;
  if(!Number.isFinite(n)||n<0||!dir){feedback.textContent='Introdueix les rpm i selecciona el sentit.';return;}
  const okN=Math.abs(n-m.result.nOut)<=Math.max(.05,m.result.nOut*.01),okDir=Number(dir)===m.result.sentit;
+ const dades=p.z?'Dents: '+p.z.join(', '):'Diàmetres (mm): '+p.d.join(', ')+' · corretja '+(p.cross?'creuada':'oberta');
+ registra({font:'simulador',preguntaId:kind,tema:kind==='composta'?'compostes':kind,nivell:null,pregunta:'Predicció amb '+p.rpm+' rpm. '+dades,resposta:n+' rpm · '+(Number(dir)===1?'Igual':'Contrari'),solucio:format(m.result.nOut)+' rpm · '+(m.result.sentit===1?'Igual':'Contrari'),estat:okN&&okDir?'correcte':'incorrecte',intent:++intentsPrediccio,pista:solucioVista});
  feedback.textContent=(okN&&okDir?'Correcte! ': 'Revisa la predicció. ')+(okN?'Velocitat correcta. ':'La velocitat no coincideix. ')+(okDir?'Sentit correcte.':'El sentit de gir no coincideix.');
  feedback.className='prediction-feedback '+(okN&&okDir?'correct':'review');showResult();
 });
-$('#reveal').addEventListener('click',()=>{feedback.textContent='Resultat del model ideal.';feedback.className='prediction-feedback';showResult()});
+$('#reveal').addEventListener('click',()=>{solucioVista=true;feedback.textContent='Resultat del model ideal.';feedback.className='prediction-feedback';showResult()});
 refresh();

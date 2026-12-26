@@ -1,7 +1,8 @@
+import {registra} from './seguiment.mjs';
 import {REPTES,avaluaRepte} from './reptes.mjs';
 import {NIVELLS,format} from './exercicis.mjs';
 const $=s=>document.querySelector(s);
-let current=REPTES[0];
+let current=REPTES[0],attempts=0,pistaUsada=false;
 function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
 const form=$('#disseny-form');
 function resetResult(){
@@ -13,7 +14,7 @@ function conditional(){
  if(row){const show=form.elements.rodes.value===row.dataset.conditional;row.hidden=!show;row.querySelector('input').disabled=!show;}
 }
 function render(){
- const id=$('#tria-repte').value;current=REPTES.find(x=>x.id===id)||REPTES[0];resetResult();
+ const id=$('#tria-repte').value;current=REPTES.find(x=>x.id===id)||REPTES[0];resetResult();attempts=0;pistaUsada=false;
  $('#titol-repte').textContent=current.title;$('#nivell-repte').textContent=NIVELLS[current.level];$('#enunciat-repte').textContent=current.intro;
  $('#condicions').replaceChildren(...current.requirements.map(x=>el('li',x)));
  $('#camps-disseny').replaceChildren(...current.fields.map(f=>{
@@ -34,15 +35,16 @@ for(const r of REPTES){const o=el('option',r.title+' · '+NIVELLS[r.level]);o.va
 $('#tria-repte').addEventListener('change',render);
 form.addEventListener('input',()=>{conditional();$('#resultat-repte').hidden=true;$('#missatge-repte').textContent='';});
 form.addEventListener('submit',e=>{
- e.preventDefault();const result=avaluaRepte(current,Object.fromEntries(new FormData(form)));
+ e.preventDefault();const raw=Object.fromEntries(new FormData(form));const result=avaluaRepte(current,raw);
  if(!result.valid){$('#missatge-repte').textContent=result.error;return;}
  const r=result.result;
+ registra({font:'repte',preguntaId:current.id,tema:current.tema,nivell:current.level,pregunta:current.title,resposta:current.fields.filter(f=>raw[f.id]!==undefined).map(f=>f.label+': '+raw[f.id]).join('; '),solucio:current.example,estat:result.success?'correcte':'incorrecte',intent:++attempts,pista:pistaUsada||$('#exemple-repte').open});
  $('#missatge-repte').textContent=result.success?'Disseny vàlid! Compleixes totes les condicions.':'Encara no compleixes totes les condicions. Revisa el resultat i modifica el disseny.';
  $('#missatge-repte').className='activity-feedback '+(result.success?'correct':'review');
  $('#repte-rpm').textContent=format(r.nOut)+' rpm';$('#repte-relacio').textContent=format(r.i,3);$('#repte-sentit').textContent=r.sentit===1?'Igual':'Contrari';
  $('#criteris').replaceChildren(...result.criteria.map(c=>{const li=el('li',(c.ok?'Compleix: ':'Pendent: ')+c.label,c.ok?'correct':'review');return li;}));
  $('#calcul-repte').textContent=result.calculation;$('#resultat-repte').hidden=false;
 });
-$('#pista-boto').addEventListener('click',()=>{$('#pista-repte').hidden=false;});
+$('#pista-boto').addEventListener('click',()=>{pistaUsada=true;$('#pista-repte').hidden=false;});
 $('#reinicia-repte').addEventListener('click',render);
 render();

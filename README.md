@@ -2,7 +2,7 @@
 
 Recurs web per a Tecnologia i Digitalització de 3r d'ESO. Complementa el projecte [Màquines simples, física en acció](https://github.com/AlbertGodina/ms) amb la transmissió del moviment de rotació.
 
-## Versió 1.2 — fases 1, 2, 3 i 4
+## Versió 1.3 — fases 1, 2, 3, 4 i 5
 
 - Cinc lliçons navegables: introducció, magnituds, engranatges, politges i corretges, transmissions compostes.
 - Formulari de consulta, esquemes vectorials propis, exemples resolts i petites preguntes amb resposta desplegable.
@@ -13,7 +13,9 @@ Recurs web per a Tecnologia i Digitalització de 3r d'ESO. Complementa el projec
 - Geometria original amb perfil d’evolvent aproximat, circumferència primitiva visible, joc lateral i arrel alleujada. Model esquemàtic, no constructiu.
 - Pràctica autònoma: 30 preguntes conceptuals i 24 plantilles de càlcul amb dades aleatòries, filtres per tema, nivell i tipus, pistes i resolució guiada.
 - Cinc reptes de disseny amb diverses solucions vàlides i comprovació de cada requisit.
-- El recompte de la pràctica només dura la sessió actual; l’historial, l’autoavaluació i el quadern digital corresponen a la fase 5.
+- Autoavaluació de 10 preguntes equilibrades, amb correcció al final, resultat per tema i revisió guiada.
+- Historial local d’intents de pràctica, reptes, prediccions i autoavaluacions, amb filtres i exportació CSV/JSON.
+- Quadern digital amb notes per tema, edició, eliminació i exportació CSV.
 - Base de càlcul i contracte de persistència local per a les fases posteriors.
 
 **Convenció didàctica:** i = n₂/n₁, sense unitats, amb velocitats en valor absolut. És reductor si i < 1, multiplicador si i > 1 i directe si i = 1. El sentit es calcula per separat. Els càlculs són ideals, sense lliscament ni pèrdues.
@@ -39,6 +41,9 @@ formulari.html         Resum i procediment de resolució
 simuladors/            Quatre laboratoris interactius
 exercicis/             Sèries de pràctica filtrables
 reptes/                Cinc reptes de disseny
+autoavaluacio/         Prova de 10 preguntes
+historial/             Registre i estadístiques locals
+quadern/               Notes i reflexions
 assets/css/styles.css  Estil comú
 assets/css/laboratori.css  Estil dels simuladors
 assets/css/activitats.css  Estil dels exercicis i reptes
@@ -51,7 +56,9 @@ assets/js/exercicis.mjs Generadors, filtres i correcció
 assets/js/practica.mjs  Interfície de pràctica
 assets/js/reptes.mjs    Condicions i validació de dissenys
 assets/js/reptes-ui.mjs Interfície de reptes
-assets/js/progres.mjs  Contracte de persistència versionat
+assets/js/progres.mjs  Persistència local versionada i exportacions
+assets/js/seguiment.mjs Utilitats comunes de seguiment
+assets/js/*-ui.mjs     Interfícies de reptes i seguiment
 assets/img/            Esquemes i icones locals
 data/preguntes.json    Banc de 30 preguntes conceptuals
 manifest.webmanifest  Metadades PWA
@@ -72,3 +79,7 @@ python3 tests/estructura.py
 Per regenerar les figures: `node scripts/genera-esquemes.mjs`. En modificar el contingut o recursos, actualitza la llista FILES i la versió CACHE de sw.js. La memòria cau és específica de Mecanismes. El repositori ms no és una dependència del projecte i no s'ha de modificar per actualitzar-lo.
 
 Prova d'integració opcional en navegador (requereix Playwright i el seu Chromium instal·lats): `python3 tests/navegador.py`. Admet Chromium instal·lat al sistema o el binari de Playwright.
+
+## Privadesa i seguiment
+
+Les dades es desen al localStorage del navegador, sense comptes ni sincronització. El recompte d’exercicis a la sessió és independent de l’historial persistent. L’autoavaluació es registra només en finalitzar; una prova abandonada no es desa. El percentatge històric compta intents puntuables (incloses rectificacions i blancs de prova), no és una nota oficial. Exporta el CSV filtrat, les notes CSV o totes les dades JSON abans de canviar de dispositiu. El JSON és una còpia per consultar o arxivar, no un format d’importació actual. El botó d’esborrar dades elimina només el progrés del projecte, amb confirmació. En dispositius compartits, no hi introdueixis informació personal.
