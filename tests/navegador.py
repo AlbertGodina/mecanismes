@@ -22,7 +22,7 @@ try:
         theme=page.locator('html').get_attribute('data-theme')
         page.get_by_role('link',name='Comença la teoria').click()
         assert page.locator('html').get_attribute('data-theme')==theme
-        for path in ['index.html','teoria/introduccio.html','teoria/magnituds.html','teoria/engranatges.html','teoria/corretges.html','teoria/compostes.html','formulari.html']:
+        for path in ['index.html','teoria/introduccio.html','teoria/magnituds.html','teoria/engranatges.html','teoria/corretges.html','teoria/compostes.html','formulari.html','simuladors/index.html','simuladors/engranatges.html','simuladors/tren.html','simuladors/corretges.html','simuladors/composta.html']:
             page.goto(url+path)
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'),path
             assert page.locator('h1').count()==1
@@ -30,11 +30,27 @@ try:
         page.goto(url+'teoria/engranatges.html')
         page.locator('summary').first.click()
         assert page.locator('details').first.get_attribute('open') is not None
+        page.goto(url+'simuladors/engranatges.html')
+        assert page.locator('#resultats').is_hidden()
+        page.locator('#pred-rpm').fill('60')
+        page.locator('#pred-dir').select_option('-1')
+        page.get_by_role('button',name='Comprova la predicció').click()
+        assert 'Correcte!' in page.locator('#feedback').inner_text()
+        assert page.locator('#sortida').inner_text()=='60 rpm'
+        page.get_by_role('button',name='Engega').click()
+        page.get_by_role('button',name='Pausa').click()
+        page.goto(url+'simuladors/corretges.html')
+        page.locator('#muntatge').select_option('creuada')
+        page.get_by_role('button',name='Mostra la solució').click()
+        assert page.locator('#sentit').inner_text()=='Contrari'
         context.set_offline(True)
-        for path in ['index.html','teoria/introduccio.html','teoria/magnituds.html','teoria/engranatges.html','teoria/corretges.html','teoria/compostes.html','formulari.html']:
+        for path in ['index.html','teoria/introduccio.html','teoria/magnituds.html','teoria/engranatges.html','teoria/corretges.html','teoria/compostes.html','formulari.html','simuladors/index.html','simuladors/engranatges.html','simuladors/tren.html','simuladors/corretges.html','simuladors/composta.html']:
             page.goto(url+path)
             assert page.locator('h1').count()==1
             assert page.evaluate('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)'),path
+        page.goto(url+'simuladors/composta.html')
+        page.get_by_role('button',name='Mostra la solució').click()
+        assert page.locator('#sortida').inner_text()=='20 rpm'
         assert not errors,errors
         context.set_offline(False)
         page.goto(url)
@@ -44,6 +60,6 @@ try:
         page.goto(url+'teoria/corretges.html')
         page.screenshot(path='/tmp/mecanismes-mobile.png',full_page=True)
         browser.close()
-        print('Navegació, tema persistent, respostes desplegables, 7 pàgines mòbils, imatges i 7 pàgines offline: correctes.')
+        print('Navegació, tema persistent, respostes desplegables, 12 pàgines mòbils, imatges, simuladors i 12 pàgines offline: correctes.')
 finally:
     server.shutdown()
