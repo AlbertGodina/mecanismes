@@ -35,6 +35,7 @@ teoria/                Lliçons HTML estàtiques
 formulari.html         Resum i procediment de resolució
 simuladors/            Quatre laboratoris interactius
 assets/css/styles.css  Estil comú
+assets/css/laboratori.css  Estil dels simuladors
 assets/js/app.js       Tema i registre del service worker
 assets/js/transmissio.mjs  Càlculs purs reutilitzables
 assets/js/geometria.mjs    Geometria de dents i corretges

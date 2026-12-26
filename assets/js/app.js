@@ -17,9 +17,9 @@
   if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
     const script = document.currentScript.src;
     const base = new URL('../../', script);
-    navigator.serviceWorker.register(new URL('sw.js', base)).then(() => navigator.serviceWorker.ready).then(() => {
+    navigator.serviceWorker.register(new URL('sw.js', base),{updateViaCache:'none'}).then(() => navigator.serviceWorker.ready).then(() => {
       const connection = () => setStatus(navigator.onLine ? 'Material disponible sense connexió' : 'Sense connexió · còpia local');
-      connection(); window.addEventListener('online', connection); window.addEventListener('offline', connection);
+      connection(); navigator.serviceWorker.addEventListener('controllerchange',()=>setStatus('Versió actualitzada · recarrega la pàgina')); window.addEventListener('online', connection); window.addEventListener('offline', connection);
     }).catch(() => setStatus('No s’ha pogut preparar la còpia sense connexió'));
   } else { setStatus('Mode local · obre els fitxers HTML'); }
 })();
