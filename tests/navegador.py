@@ -6,7 +6,7 @@ from threading import Thread
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from tempfile import TemporaryDirectory
-import os, shutil, sys, re
+import os, shutil, sys, re, socket
 from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
 engine=sys.argv[1] if len(sys.argv)>1 else 'chromium'
@@ -14,7 +14,17 @@ assert engine in ('chromium','webkit','firefox')
 with TemporaryDirectory() as tmp:
     project=Path(tmp)/'mecanismes'
     shutil.copytree(root,project,ignore=shutil.ignore_patterns('.git','.github','__pycache__'))
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=tmp))
+    class Handler(SimpleHTTPRequestHandler):
+        reachable=True
+        def do_GET(self):
+            if not self.reachable:
+                # Tanquem la connexió TCP sense HTTP: també talla les peticions del service worker.
+                self.close_connection=True
+                try:self.connection.shutdown(socket.SHUT_RDWR)
+                except OSError:pass
+                return
+            super().do_GET()
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=tmp))
     Thread(target=server.serve_forever,daemon=True).start()
     url=f'http://127.0.0.1:{server.server_port}/mecanismes/'
     count=len(re.search(r'const FILES=\[(.*?)\];',(project/'sw.js').read_text()).group(1).split(','))
@@ -57,14 +67,17 @@ with TemporaryDirectory() as tmp:
             page.locator('#nivell').select_option('1');page.locator('#tipus').select_option('numeric')
             page.locator('#inicia-practica').click();page.locator('#numero-resposta').fill('0');page.locator('#comprova').click()
             expect(page.locator('#feedback-practica')).to_contain_text('Encara no')
-            # Desconnexió real del context del navegador (no una simulació de CacheStorage).
-            context.set_offline(True)
+            # Tallem el servidor; Chromium també activa offline al context. WebKit
+            # headless falla en navegar amb set_offline fins i tot amb còpia local.
+            # El servidor inaccessible valida les peticions reals del worker.
+            Handler.reachable=False
+            if engine!='webkit':context.set_offline(True)
             for path in pages:
                 page.goto(url+path)
                 assert page.locator('h1').count()==1,path
                 assert page.evaluate('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)'),path
             page.goto(url+'instal-lacio/')
-            expect(page.locator('#pwa-estat')).to_have_text('Sense connexió · còpia local completa',timeout=15000)
+            expect(page.locator('#pwa-estat')).to_have_text('Material disponible sense connexió' if engine=='webkit' else 'Sense connexió · còpia local completa',timeout=15000)
             page.goto(url+'simuladors/engranatges.html')
             page.locator('#pred-rpm').fill('60');page.locator('#pred-dir').select_option('-1')
             page.get_by_role('button',name='Comprova la predicció').click()
@@ -90,7 +103,8 @@ with TemporaryDirectory() as tmp:
             assert download.value.suggested_filename=='mecanismes-historial.csv'
             page.goto(url+'teoria/inexistent.html');expect(page.locator('h1')).to_have_text('Pàgina no disponible sense connexió')
             # Actualització: la còpia antiga continua activa fins al consentiment.
-            context.set_offline(False)
+            Handler.reachable=True
+            if engine!='webkit':context.set_offline(False)
             page.goto(url+'instal-lacio/')
             worker=project/'sw.js';worker.write_text(worker.read_text().replace("VERSION='1.4.0'","VERSION='1.4.1'"))
             home=project/'index.html';home.write_text(home.read_text().replace('Mecanismes<br>en moviment','Mecanismes<br>en moviment (prova actualitzada)'))
@@ -103,7 +117,9 @@ with TemporaryDirectory() as tmp:
             page.goto(url+'historial/');expect(page.locator('#total-historial')).to_have_text(total)
             page.goto(url+'quadern/');expect(page.get_by_role('heading',name='Nota de prova offline')).to_be_visible()
             assert page.locator('html').get_attribute('data-theme')==theme
-            context.set_offline(True);page.goto(url+'instal-lacio/');expect(page.locator('#pwa-estat')).to_have_text('Sense connexió · còpia local completa',timeout=15000)
+            Handler.reachable=False
+            if engine!='webkit':context.set_offline(True)
+            page.goto(url+'instal-lacio/');expect(page.locator('#pwa-estat')).to_have_text('Material disponible sense connexió' if engine=='webkit' else 'Sense connexió · còpia local completa',timeout=15000)
             assert not errors,errors
             browser.close()
             print(f'{engine}: {len(pages)} pàgines × 4 mides; offline, activitats, exportació, notes i actualització amb dades preservades: correctes.')
